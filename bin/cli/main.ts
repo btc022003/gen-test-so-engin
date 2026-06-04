@@ -6,6 +6,7 @@ import { loadConfig } from '../../src/config';
 import { MachineConnector } from '../../src/machine/connector';
 import { initDatabase } from '../../src/db';
 import { machineStatus } from '../../src/db/schema';
+import { desc } from 'drizzle-orm';
 
 const program = new Command();
 
@@ -85,6 +86,66 @@ program
         console.log('✗ 机床连接失败');
         process.exit(1);
       }
+    } catch (error) {
+      console.error('错误:', error instanceof Error ? error.message : String(error));
+      process.exit(1);
+    }
+  });
+
+program
+  .command('query')
+  .description('查询历史采集数据')
+  .option('-c, --config <path>', '配置文件路径', 'config.toml')
+  .option('-l, --limit <number>', '返回记录条数', '10')
+  .action(async (options) => {
+    try {
+      const config = await loadConfig(options.config);
+      const limit = parseInt(options.limit, 10);
+
+      if (isNaN(limit) || limit <= 0) {
+        throw new Error('limit 参数必须是正整数');
+      }
+
+      console.log('正在查询数据库...');
+      const db = initDatabase(config.database.path);
+
+      const records = await db
+        .select()
+        .from(machineStatus)
+        .orderBy(desc(machineStatus.timestamp))
+        .limit(limit);
+
+      if (records.length === 0) {
+        console.log('暂无数据记录');
+        return;
+      }
+
+      console.log(`\n共找到 ${records.length} 条记录:\n`);
+      console.log('='.repeat(90));
+      console.log(
+        'ID'.padEnd(4) +
+        '  时间'.padEnd(20) +
+        '  机床ID'.padEnd(10) +
+        '  状态'.padEnd(6) +
+        '  主轴转速'.padEnd(10) +
+        '  进给速率'.padEnd(10) +
+        '  程序号'
+      );
+      console.log('='.repeat(90));
+
+      for (const record of records) {
+        console.log(
+          String(record.id).padEnd(4) +
+          '  ' + new Date(record.timestamp).toLocaleString().padEnd(18) +
+          '  ' + String(record.machineId).padEnd(8) +
+          '  ' + (record.running ? '运行' : '停止').padEnd(4) +
+          '  ' + String(record.spindleSpeed).padEnd(8) +
+          '  ' + String(record.feedRate).padEnd(8) +
+          '  ' + String(record.programNumber)
+        );
+      }
+
+      console.log('='.repeat(90));
     } catch (error) {
       console.error('错误:', error instanceof Error ? error.message : String(error));
       process.exit(1);

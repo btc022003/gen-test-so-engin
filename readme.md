@@ -98,6 +98,18 @@ bun run src/index.ts collect --config ./custom-config.toml
 bun run src/index.ts status
 ```
 
+#### 查询历史数据
+
+```bash
+bun run src/index.ts query
+```
+
+限制返回条数：
+
+```bash
+bun run src/index.ts query --limit 20
+```
+
 ## 命令说明
 
 ### `collect`
