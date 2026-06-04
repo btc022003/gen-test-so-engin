@@ -11,9 +11,10 @@
     "generate": "bun run src/index.ts generate"
   },
   "dependencies": {
+    "bwip-js": "^4.11.1",
+    "chalk": "^5.4.1",
     "commander": "^13.1.0",
-    "qrcode": "^1.5.4",
-    "chalk": "^5.4.1"
+    "qrcode": "^1.5.4"
   },
   "devDependencies": {
     "@types/qrcode": "^1.5.5",
