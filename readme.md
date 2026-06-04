@@ -63,8 +63,10 @@ bun run src/index.ts --start-time 2025-06-04T08:00:15Z --level error --keyword "
 │   ├── cli/
 │   │   └── parseArgs.ts     # 命令行参数解析
 │   ├── filters/
-│   │   ├── index.ts         # 过滤器注册与调度
-│   │   └── LevelFilter.ts   # 按日志级别过滤
+│   │   ├── index.ts             # 过滤器注册与调度
+│   │   ├── LevelFilter.ts       # 按日志级别过滤
+│   │   ├── KeywordFilter.ts     # 按关键词搜索过滤
+│   │   └── TimeRangeFilter.ts   # 按时间范围过滤
 │   ├── parsers/
 │   │   ├── index.ts         # 解析器注册与自动检测
 │   │   └── JSONLogParser.ts # JSON 格式日志解析器
@@ -131,5 +133,3 @@ interface LogEntry {
 - [ ] 管道输入支持
 - [ ] HTML / Markdown 报表生成
 - [ ] 异常模式识别
-- [ ] 时间范围过滤
-- [ ] 关键词搜索
