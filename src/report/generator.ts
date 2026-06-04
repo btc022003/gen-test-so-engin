@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { getDb } from "../db";
 import { reports, inspectionRecords, inspectionPoints } from "../db/schema";
+import type { SelectInspectionRecord, SelectInspectionPoint, SelectReport } from "../db/schema";
 import { eq } from "drizzle-orm";
 import chalk from "chalk";
 
@@ -32,7 +33,16 @@ interface ReportData {
   };
 }
 
-export async function generateReport(reportId: number, outputPath: string) {
+type JoinedRecord = {
+  record: SelectInspectionRecord;
+  point: SelectInspectionPoint;
+};
+
+export async function generateReport(
+  reportId: number,
+  outputPath: string,
+  preloadedRecords?: JoinedRecord[]
+) {
   const db = getDb();
 
   const reportRows = await db.select().from(reports).where(eq(reports.id, reportId));
@@ -43,14 +53,23 @@ export async function generateReport(reportId: number, outputPath: string) {
 
   const report = reportRows[0]!;
 
-  const records = await db
-    .select({
-      record: inspectionRecords,
-      point: inspectionPoints,
-    })
-    .from(inspectionRecords)
-    .innerJoin(inspectionPoints, eq(inspectionRecords.pointId, inspectionPoints.id))
-    .where(eq(inspectionRecords.reportId, reportId));
+  let records: JoinedRecord[] = preloadedRecords ?? [];
+
+  if (records.length === 0) {
+    records = await db
+      .select({
+        record: inspectionRecords,
+        point: inspectionPoints,
+      })
+      .from(inspectionRecords)
+      .innerJoin(inspectionPoints, eq(inspectionRecords.pointId, inspectionPoints.id))
+      .where(eq(inspectionRecords.reportId, reportId));
+  }
+
+  if (records.length === 0) {
+    console.log(chalk.yellow(`报告 ${reportId} 暂无巡检记录。`));
+    return;
+  }
 
   const items: ReportData["items"] = records.map((r) => ({
     pointName: r.point.name,

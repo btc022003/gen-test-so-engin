@@ -1,8 +1,10 @@
 import { Database } from "bun:sqlite";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import * as schema from "./schema";
+import type { SelectReport } from "./schema";
 import path from "path";
 import fs from "fs";
+import { desc, eq } from "drizzle-orm";
 
 const DB_DIR = path.resolve(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "inspection.db");
@@ -60,4 +62,31 @@ export function initDb() {
     );
   `);
   sqlite.close();
+}
+
+export async function getOrCreateCurrentReport(reportId?: number): Promise<SelectReport | null> {
+  const db = getDb();
+
+  if (reportId) {
+    const rows = await db.select().from(schema.reports).where(eq(schema.reports.id, reportId));
+    return rows[0] ?? null;
+  }
+
+  const allReports = await db.select().from(schema.reports).orderBy(desc(schema.reports.id)).limit(1);
+
+  if (allReports.length > 0) {
+    return allReports[0]!;
+  }
+
+  const result = await db
+    .insert(schema.reports)
+    .values({
+      title: `设备巡检报告 - ${new Date().toLocaleDateString("zh-CN")}`,
+      inspector: "系统",
+      location: "",
+      status: "draft",
+    })
+    .returning();
+
+  return result[0] ?? null;
 }
