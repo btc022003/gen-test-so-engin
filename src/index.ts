@@ -61,6 +61,14 @@ async function main(): Promise<void> {
       const caseHint = options.ignoreCase ? " (忽略大小写)" : "";
       console.log(`[信息] 按关键词过滤: "${options.keyword}"${caseHint}`);
     }
+    if (options.startTime || options.endTime) {
+      filterOptions.startTime = options.startTime;
+      filterOptions.endTime = options.endTime;
+      const parts: string[] = [];
+      if (options.startTime) parts.push(`从 ${options.startTime}`);
+      if (options.endTime) parts.push(`至 ${options.endTime}`);
+      console.log(`[信息] 按时间范围过滤: ${parts.join(" ")}`);
+    }
 
     entries = applyFilters(entries, filterOptions);
 

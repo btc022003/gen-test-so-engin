@@ -24,6 +24,8 @@ export interface CliOptions {
   level?: LogLevel;
   keyword?: string;
   ignoreCase?: boolean;
+  startTime?: string;
+  endTime?: string;
   help?: boolean;
   version?: boolean;
 }

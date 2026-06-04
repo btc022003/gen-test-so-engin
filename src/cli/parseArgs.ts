@@ -9,11 +9,13 @@ const HELP_TEXT = `
   bun run src/index.ts [选项] <日志文件>
 
 选项:
-  --level <级别>        按日志级别过滤 (debug|info|warn|error|fatal)
-  --keyword <关键词>    按消息内容关键词过滤
-  --ignore-case         关键词匹配忽略大小写 (需配合 --keyword 使用)
-  --help, -h            显示帮助信息
-  --version, -v         显示版本号
+  --level <级别>            按日志级别过滤 (debug|info|warn|error|fatal)
+  --keyword <关键词>        按消息内容关键词过滤
+  --ignore-case             关键词匹配忽略大小写 (需配合 --keyword 使用)
+  --start-time <时间>       起始时间 (ISO 格式, 如 2025-06-04T08:00:00Z)
+  --end-time <时间>         结束时间 (ISO 格式, 如 2025-06-04T08:01:00Z)
+  --help, -h                显示帮助信息
+  --version, -v             显示版本号
 
 示例:
   bun run src/index.ts ./app.log
@@ -21,6 +23,8 @@ const HELP_TEXT = `
   bun run src/index.ts --keyword "Database" ./sample.log
   bun run src/index.ts --keyword "database" --ignore-case ./sample.log
   bun run src/index.ts --level error --keyword "failed" ./sample.log
+  bun run src/index.ts --start-time 2025-06-04T08:00:10Z --end-time 2025-06-04T08:00:20Z ./sample.log
+  bun run src/index.ts --start-time 2025-06-04T08:00:15Z --level error ./sample.log
 `.trim();
 
 const VALID_LEVELS: LogLevel[] = ["debug", "info", "warn", "error", "fatal"];
@@ -56,6 +60,22 @@ export function parseArgs(args: string[]): CliOptions {
       }
     } else if (arg === "--ignore-case") {
       options.ignoreCase = true;
+    } else if (arg === "--start-time") {
+      const next = args[i + 1];
+      if (next && !next.startsWith("-")) {
+        options.startTime = next;
+        i++;
+      } else {
+        throw new Error("--start-time 需要提供一个 ISO 时间参数");
+      }
+    } else if (arg === "--end-time") {
+      const next = args[i + 1];
+      if (next && !next.startsWith("-")) {
+        options.endTime = next;
+        i++;
+      } else {
+        throw new Error("--end-time 需要提供一个 ISO 时间参数");
+      }
     } else if (!arg.startsWith("-")) {
       positional.push(arg);
     } else {
