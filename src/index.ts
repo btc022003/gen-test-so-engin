@@ -55,6 +55,12 @@ async function main(): Promise<void> {
       filterOptions.level = options.level;
       console.log(`[信息] 按级别过滤: >= ${options.level}`);
     }
+    if (options.keyword) {
+      filterOptions.keyword = options.keyword;
+      filterOptions.ignoreCase = options.ignoreCase ?? false;
+      const caseHint = options.ignoreCase ? " (忽略大小写)" : "";
+      console.log(`[信息] 按关键词过滤: "${options.keyword}"${caseHint}`);
+    }
 
     entries = applyFilters(entries, filterOptions);
 

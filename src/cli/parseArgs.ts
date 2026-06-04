@@ -9,14 +9,18 @@ const HELP_TEXT = `
   bun run src/index.ts [选项] <日志文件>
 
 选项:
-  --level <级别>    按日志级别过滤 (debug|info|warn|error|fatal)
-  --help, -h        显示帮助信息
-  --version, -v     显示版本号
+  --level <级别>        按日志级别过滤 (debug|info|warn|error|fatal)
+  --keyword <关键词>    按消息内容关键词过滤
+  --ignore-case         关键词匹配忽略大小写 (需配合 --keyword 使用)
+  --help, -h            显示帮助信息
+  --version, -v         显示版本号
 
 示例:
   bun run src/index.ts ./app.log
   bun run src/index.ts --level error ./app.log
-  bun run src/index.ts --level warn ./sample.log
+  bun run src/index.ts --keyword "Database" ./sample.log
+  bun run src/index.ts --keyword "database" --ignore-case ./sample.log
+  bun run src/index.ts --level error --keyword "failed" ./sample.log
 `.trim();
 
 const VALID_LEVELS: LogLevel[] = ["debug", "info", "warn", "error", "fatal"];
@@ -42,6 +46,16 @@ export function parseArgs(args: string[]): CliOptions {
           `无效的日志级别: ${next ?? "未提供"}。有效值: ${VALID_LEVELS.join(", ")}`
         );
       }
+    } else if (arg === "--keyword") {
+      const next = args[i + 1];
+      if (next && !next.startsWith("-")) {
+        options.keyword = next;
+        i++;
+      } else {
+        throw new Error("--keyword 需要提供一个关键词参数");
+      }
+    } else if (arg === "--ignore-case") {
+      options.ignoreCase = true;
     } else if (!arg.startsWith("-")) {
       positional.push(arg);
     } else {

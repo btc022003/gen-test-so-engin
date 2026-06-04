@@ -22,6 +22,8 @@ export interface LogFilter {
 export interface CliOptions {
   file?: string;
   level?: LogLevel;
+  keyword?: string;
+  ignoreCase?: boolean;
   help?: boolean;
   version?: boolean;
 }

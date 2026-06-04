@@ -1,7 +1,8 @@
 import type { LogEntry, LogFilter } from "@/types";
 import { LevelFilter } from "./LevelFilter";
+import { KeywordFilter } from "./KeywordFilter";
 
-export const FILTERS: LogFilter[] = [new LevelFilter()];
+export const FILTERS: LogFilter[] = [new LevelFilter(), new KeywordFilter()];
 
 export function applyFilters(
   entries: LogEntry[],
@@ -14,5 +15,5 @@ export function applyFilters(
   return result;
 }
 
-export { LevelFilter };
+export { LevelFilter, KeywordFilter };
 export type { LogFilter };
