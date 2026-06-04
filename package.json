@@ -1,0 +1,29 @@
+{
+  "name": "log-analyzer-cli",
+  "version": "0.1.0",
+  "description": "生产日志分析 CLI 工具",
+  "type": "module",
+  "module": "src/index.ts",
+  "main": "src/index.ts",
+  "bin": {
+    "log-analyzer": "bin/cli/main.ts"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/better-sqlite3": "^7.6.12",
+    "drizzle-kit": "^0.30.5"
+  },
+  "peerDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.6.0",
+    "drizzle-orm": "^0.38.4"
+  }
+}
