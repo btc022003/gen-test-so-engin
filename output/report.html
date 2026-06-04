@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试巡检报告</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "SimSun", sans-serif; color: #333; background: #f5f5f5; padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { text-align: center; font-size: 24px; margin-bottom: 30px; border-bottom: 2px solid #1890ff; padding-bottom: 15px; }
+    .meta { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 14px; color: #666; }
+    .meta span { margin-right: 20px; }
+    .summary { display: flex; gap: 15px; margin-bottom: 30px; }
+    .summary-item { flex: 1; text-align: center; padding: 15px; border-radius: 6px; background: #fafafa; }
+    .summary-item .number { font-size: 28px; font-weight: bold; }
+    .summary-item .label { font-size: 12px; color: #999; margin-top: 5px; }
+    .summary-item.normal .number { color: #52c41a; }
+    .summary-item.abnormal .number { color: #ff4d4f; }
+    .summary-item.standby .number { color: #999; }
+    .summary-item.pending .number { color: #faad14; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #e8e8e8; padding: 10px 12px; text-align: left; font-size: 13px; }
+    th { background: #fafafa; font-weight: 600; }
+    .result-normal { color: #52c41a; font-weight: 600; }
+    .result-abnormal { color: #ff4d4f; font-weight: 600; }
+    .result-standby { color: #999; font-weight: 600; }
+    .result-pending { color: #faad14; font-weight: 600; }
+    .category-row td { background: #e6f7ff; font-weight: 600; color: #1890ff; }
+    .footer { margin-top: 40px; text-align: center; font-size: 12px; color: #999; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>测试巡检报告</h1>
+    <div class="meta">
+      <div>
+        <span>巡检人：测试员</span>
+        <span>位置：测试机房</span>
+      </div>
+      <div>
+        <span>日期：2026/6/4</span>
+        <span>报告编号：2</span>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary-item normal">
+        <div class="number">4</div>
+        <div class="label">正常</div>
+      </div>
+      <div class="summary-item abnormal">
+        <div class="number">1</div>
+        <div class="label">异常</div>
+      </div>
+      <div class="summary-item standby">
+        <div class="number">0</div>
+        <div class="label">停用</div>
+      </div>
+      <div class="summary-item pending">
+        <div class="number">2</div>
+        <div class="label">待观察</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>巡检项目</th>
+          <th>检查方法</th>
+          <th>标准</th>
+          <th>结果</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        
+        
+          
+            
+            <tr class="category-row">
+              <td colspan="6">环境监测</td>
+            </tr>
+          
+          
+          <tr>
+            <td>1</td>
+            <td>温湿度<br><small style="color:#999">检查机房温湿度是否在规定范围内</small></td>
+            <td>温湿度计读数</td>
+            <td>温度18-28°C，湿度40%-70%</td>
+            <td class="result-normal">正常</td>
+            <td>-</td>
+          </tr>
+        
+          
+            
+            <tr class="category-row">
+              <td colspan="6">安全设施</td>
+            </tr>
+          
+          
+          <tr>
+            <td>2</td>
+            <td>安全标识<br><small style="color:#999">检查安全警示标识是否完好清晰</small></td>
+            <td>目视检查</td>
+            <td>标识完好、内容清晰、位置正确</td>
+            <td class="result-pending">待观察</td>
+            <td>备注6</td>
+          </tr>
+        
+          
+          
+          <tr>
+            <td>3</td>
+            <td>消防器材<br><small style="color:#999">检查灭火器压力、有效期及摆放位置</small></td>
+            <td>目视检查</td>
+            <td>压力在绿区、在有效期内、位置正确</td>
+            <td class="result-normal">正常</td>
+            <td>-</td>
+          </tr>
+        
+          
+            
+            <tr class="category-row">
+              <td colspan="6">机械系统</td>
+            </tr>
+          
+          
+          <tr>
+            <td>4</td>
+            <td>润滑系统<br><small style="color:#999">检查润滑油位、油质及管路泄漏</small></td>
+            <td>目视检查+油标读数</td>
+            <td>油位正常、油质清洁、无泄漏</td>
+            <td class="result-abnormal">异常</td>
+            <td>备注4</td>
+          </tr>
+        
+          
+          
+          <tr>
+            <td>5</td>
+            <td>轴承温度及振动<br><small style="color:#999">检查轴承运转温度和振动情况</small></td>
+            <td>测温仪+振动检测仪</td>
+            <td>温度≤65°C，振动值在允许范围内</td>
+            <td class="result-normal">正常</td>
+            <td>-</td>
+          </tr>
+        
+          
+            
+            <tr class="category-row">
+              <td colspan="6">电气系统</td>
+            </tr>
+          
+          
+          <tr>
+            <td>6</td>
+            <td>电缆接头温度<br><small style="color:#999">检查电缆接头是否有发热现象</small></td>
+            <td>红外测温仪</td>
+            <td>温度不超过70°C</td>
+            <td class="result-pending">待观察</td>
+            <td>备注2</td>
+          </tr>
+        
+          
+          
+          <tr>
+            <td>7</td>
+            <td>配电柜运行状态<br><small style="color:#999">检查配电柜指示灯、仪表读数是否正常</small></td>
+            <td>目视检查</td>
+            <td>指示灯正常，仪表读数在额定范围内</td>
+            <td class="result-normal">正常</td>
+            <td>-</td>
+          </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <p>本报告由设备巡检报告生成工具自动生成</p>
+      <p>生成时间：2026/6/4 23:23:11</p>
+    </div>
+  </div>
+</body>
+</html>

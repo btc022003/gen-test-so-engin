@@ -1,0 +1,23 @@
+{
+  "name": "barcode-cli",
+  "version": "0.1.0",
+  "description": "条码编码转换 CLI 工具 - 支持 Code128、EAN-13、QR Code 等格式生成与输出",
+  "type": "module",
+  "bin": {
+    "barcode": "./bin/cli/main.ts"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "generate": "bun run src/index.ts generate"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "qrcode": "^1.5.4",
+    "chalk": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
