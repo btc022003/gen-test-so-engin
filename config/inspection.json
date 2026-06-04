@@ -1,0 +1,66 @@
+{
+  "categories": [
+    {
+      "name": "电气系统",
+      "points": [
+        {
+          "name": "配电柜运行状态",
+          "description": "检查配电柜指示灯、仪表读数是否正常",
+          "checkMethod": "目视检查",
+          "standard": "指示灯正常，仪表读数在额定范围内"
+        },
+        {
+          "name": "电缆接头温度",
+          "description": "检查电缆接头是否有发热现象",
+          "checkMethod": "红外测温仪",
+          "standard": "温度不超过70°C"
+        }
+      ]
+    },
+    {
+      "name": "机械系统",
+      "points": [
+        {
+          "name": "轴承温度及振动",
+          "description": "检查轴承运转温度和振动情况",
+          "checkMethod": "测温仪+振动检测仪",
+          "standard": "温度≤65°C，振动值在允许范围内"
+        },
+        {
+          "name": "润滑系统",
+          "description": "检查润滑油位、油质及管路泄漏",
+          "checkMethod": "目视检查+油标读数",
+          "standard": "油位正常、油质清洁、无泄漏"
+        }
+      ]
+    },
+    {
+      "name": "安全设施",
+      "points": [
+        {
+          "name": "消防器材",
+          "description": "检查灭火器压力、有效期及摆放位置",
+          "checkMethod": "目视检查",
+          "standard": "压力在绿区、在有效期内、位置正确"
+        },
+        {
+          "name": "安全标识",
+          "description": "检查安全警示标识是否完好清晰",
+          "checkMethod": "目视检查",
+          "standard": "标识完好、内容清晰、位置正确"
+        }
+      ]
+    },
+    {
+      "name": "环境监测",
+      "points": [
+        {
+          "name": "温湿度",
+          "description": "检查机房温湿度是否在规定范围内",
+          "checkMethod": "温湿度计读数",
+          "standard": "温度18-28°C，湿度40%-70%"
+        }
+      ]
+    }
+  ]
+}

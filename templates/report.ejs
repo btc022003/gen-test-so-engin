@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= data.report.title %></title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "SimSun", sans-serif; color: #333; background: #f5f5f5; padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { text-align: center; font-size: 24px; margin-bottom: 30px; border-bottom: 2px solid #1890ff; padding-bottom: 15px; }
+    .meta { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 14px; color: #666; }
+    .meta span { margin-right: 20px; }
+    .summary { display: flex; gap: 15px; margin-bottom: 30px; }
+    .summary-item { flex: 1; text-align: center; padding: 15px; border-radius: 6px; background: #fafafa; }
+    .summary-item .number { font-size: 28px; font-weight: bold; }
+    .summary-item .label { font-size: 12px; color: #999; margin-top: 5px; }
+    .summary-item.normal .number { color: #52c41a; }
+    .summary-item.abnormal .number { color: #ff4d4f; }
+    .summary-item.standby .number { color: #999; }
+    .summary-item.pending .number { color: #faad14; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #e8e8e8; padding: 10px 12px; text-align: left; font-size: 13px; }
+    th { background: #fafafa; font-weight: 600; }
+    .result-normal { color: #52c41a; font-weight: 600; }
+    .result-abnormal { color: #ff4d4f; font-weight: 600; }
+    .result-standby { color: #999; font-weight: 600; }
+    .result-pending { color: #faad14; font-weight: 600; }
+    .category-row td { background: #e6f7ff; font-weight: 600; color: #1890ff; }
+    .footer { margin-top: 40px; text-align: center; font-size: 12px; color: #999; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><%= data.report.title %></h1>
+    <div class="meta">
+      <div>
+        <span>巡检人：<%= data.report.inspector %></span>
+        <span>位置：<%= data.report.location || '-' %></span>
+      </div>
+      <div>
+        <span>日期：<%= new Date(data.report.createdAt).toLocaleDateString('zh-CN') %></span>
+        <span>报告编号：<%= data.report.id %></span>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary-item normal">
+        <div class="number"><%= data.summary.normal %></div>
+        <div class="label">正常</div>
+      </div>
+      <div class="summary-item abnormal">
+        <div class="number"><%= data.summary.abnormal %></div>
+        <div class="label">异常</div>
+      </div>
+      <div class="summary-item standby">
+        <div class="number"><%= data.summary.standby %></div>
+        <div class="label">停用</div>
+      </div>
+      <div class="summary-item pending">
+        <div class="number"><%= data.summary.pending %></div>
+        <div class="label">待观察</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>巡检项目</th>
+          <th>检查方法</th>
+          <th>标准</th>
+          <th>结果</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% let idx = 0; %>
+        <% let currentCategory = ''; %>
+        <% data.items.forEach(function(item) { %>
+          <% if (item.category !== currentCategory) { %>
+            <% currentCategory = item.category; %>
+            <tr class="category-row">
+              <td colspan="6"><%= currentCategory %></td>
+            </tr>
+          <% } %>
+          <% idx++; %>
+          <tr>
+            <td><%= idx %></td>
+            <td><%= item.pointName %><% if (item.description) { %><br><small style="color:#999"><%= item.description %></small><% } %></td>
+            <td><%= item.checkMethod || '-' %></td>
+            <td><%= item.standard || '-' %></td>
+            <td class="result-<%= item.result === '正常' ? 'normal' : item.result === '异常' ? 'abnormal' : item.result === '停用' ? 'standby' : 'pending' %>"><%= item.result %></td>
+            <td><%= item.remark || '-' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <p>本报告由设备巡检报告生成工具自动生成</p>
+      <p>生成时间：<%= new Date().toLocaleString('zh-CN') %></p>
+    </div>
+  </div>
+</body>
+</html>
