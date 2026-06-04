@@ -37,6 +37,19 @@ bun run src/index.ts ./sample.log
 # 按级别过滤 (显示 >= 指定级别的日志)
 bun run src/index.ts --level error ./sample.log
 bun run src/index.ts --level warn ./sample.log
+
+# 按关键词搜索 (匹配 message 字段)
+bun run src/index.ts --keyword "Database" ./sample.log
+bun run src/index.ts --keyword "database" --ignore-case ./sample.log
+
+# 按时间范围过滤 (ISO 格式)
+bun run src/index.ts --start-time 2025-06-04T08:00:10Z ./sample.log
+bun run src/index.ts --end-time 2025-06-04T08:00:30Z ./sample.log
+bun run src/index.ts --start-time 2025-06-04T08:00:10Z --end-time 2025-06-04T08:00:20Z ./sample.log
+
+# 组合过滤 (AND 逻辑)
+bun run src/index.ts --level error --keyword "connection" --ignore-case ./sample.log
+bun run src/index.ts --start-time 2025-06-04T08:00:15Z --level error --keyword "failed" ./sample.log
 ```
 
 ## 项目结构
