@@ -1,0 +1,10 @@
+[machine]
+id = "CNC-001"
+host = "127.0.0.1"
+port = 8080
+protocol = "simulation"
+timeout = 5000
+retryInterval = 3000
+
+[database]
+path = "./data/cnc_data.db"
