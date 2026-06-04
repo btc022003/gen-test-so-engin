@@ -5,6 +5,7 @@ import { version } from '../../package.json';
 import { loadConfig } from '../../src/config';
 import { MachineConnector } from '../../src/machine/connector';
 import { initDatabase } from '../../src/db';
+import { machineStatus } from '../../src/db/schema';
 
 const program = new Command();
 
@@ -40,6 +41,23 @@ program
       console.log(`  主轴转速: ${status.spindleSpeed} RPM`);
       console.log(`  进给速率: ${status.feedRate} mm/min`);
       console.log(`  程序号: ${status.programNumber}`);
+
+      console.log('\n正在写入数据库...');
+      try {
+        const result = await db.insert(machineStatus).values({
+          ...status,
+          timestamp: new Date(),
+        }).returning();
+        console.log(`数据库写入成功，记录ID: ${result[0].id}`);
+      } catch (dbError) {
+        console.error('数据库写入失败，正在回滚...');
+        try {
+          await connector.disconnect();
+        } catch (disconnectError) {
+          console.error('断开机床连接失败:', disconnectError instanceof Error ? disconnectError.message : String(disconnectError));
+        }
+        throw new Error(`数据写入失败: ${dbError instanceof Error ? dbError.message : String(dbError)}`);
+      }
 
       await connector.disconnect();
       console.log('\n采集完成');
